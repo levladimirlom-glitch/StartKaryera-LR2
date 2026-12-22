@@ -33,7 +33,7 @@ def main():
     except CatalogError as exc:
         print(json.dumps({"error": exc.code, "message": str(exc)},
                          ensure_ascii=False))
-        return 2
+        return 3 if exc.code == "DATA_ERROR" else 2
     except (OSError, ValueError, KeyError, TypeError) as exc:
         print(json.dumps({"error": "DATA_ERROR", "message": str(exc)},
                          ensure_ascii=False))
