@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>СтартКарьера — каталог вакансий</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#18253a;font:16px/1.5 system-ui,sans-serif}header{background:#183458;color:white;padding:25px max(5%,calc((100% - 1040px)/2))}header h1{margin:0;font-size:26px}header p{margin:2px 0 0;color:#dbe5f6}main{max-width:1080px;padding:24px;margin:auto}h2{font-size:20px;margin:0 0 16px}.panel,.vacancy{background:white;border:1px solid #dfe5ec;border-radius:12px;padding:20px}.fields{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.wide{grid-column:1/-1}label{display:block;font-weight:600;font-size:14px}input,select{width:100%;margin-top:5px;border:1px solid #aeb9ca;border-radius:6px;padding:10px;font:inherit;background:white;color:inherit}button{padding:10px 18px;font:inherit;font-weight:600;border:1px solid #183458;border-radius:7px;cursor:pointer;background:#183458;color:white}button.secondary{color:#183458;background:white}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #5b97de;outline-offset:2px}.actions{display:flex;gap:12px;margin-top:18px}#count{margin:24px 0 12px;font-weight:600}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.vacancy h3{margin:0;font-size:19px}.company{color:#51617b;margin:4px 0 14px}.tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.tag{background:#edf2f7;border-radius:6px;padding:4px 8px;font-size:13px}.vacancy button{margin-top:12px}dialog{border:none;border-radius:12px;width:min(550px,90vw);padding:24px}dialog::backdrop{background:#14263c80}dialog h2{margin-bottom:4px}dialog dl{display:grid;grid-template-columns:1fr 1fr;gap:10px}dialog dt{font-weight:600}dialog dd{margin:0}footer{margin-top:24px;color:#51617b;font-size:13px}@media(max-width:720px){.fields{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr}}@media(max-width:430px){.fields{grid-template-columns:1fr}main{padding:14px}}
+</style>
+</head>
+<body>
+<header><h1>СтартКарьера</h1><p>Каталог вакансий для студентов</p></header>
+<main>
+<form class="panel" id="filters">
+<h2>Поиск вакансий</h2>
+<div class="fields">
+<label class="wide">Ключевые слова<input name="q" placeholder="Должность, компания или описание"></label>
+<label>Направление<select name="direction"></select></label>
+<label>Занятость<select name="employment"></select></label>
+<label>Формат работы<select name="format"></select></label>
+<label>Опыт работы<select name="experience"><option>Любой уровень</option><option>Без опыта</option></select></label>
+</div><div class="actions"><button type="submit">Найти вакансии</button><button type="reset" class="secondary">Сбросить</button></div>
+</form>
+<p id="count" role="status" aria-live="polite"></p><section id="results" class="cards" aria-label="Результаты поиска"></section>
+<dialog id="detail"><h2 id="detail-title"></h2><p id="detail-company" class="company"></p><dl id="detail-fields"></dl><p id="detail-description"></p><form method="dialog"><button>Закрыть</button></form></dialog>
+<footer>Учебный прототип · Лабораторная работа № 3 · Вариант 25</footer>
+</main>
+<script id="catalog-data" type="application/json">{
+  "companies": [
+    {
+      "id": 1,
+      "name": "ТехСтарт"
+    },
+    {
+      "id": 2,
+      "name": "ДатаЛаб"
+    },
+    {
+      "id": 3,
+      "name": "ТестЛаб"
+    },
+    {
+      "id": 4,
+      "name": "КодЛаб"
+    },
+    {
+      "id": 5,
+      "name": "Учебная компания"
+    }
+  ],
+  "directions": [
+    {
+      "id": 1,
+      "name": "Разработка ПО"
+    },
+    {
+      "id": 2,
+      "name": "Аналитика"
+    }
+  ],
+  "employment_types": [
+    {
+      "id": 1,
+      "name": "Стажировка"
+    },
+    {
+      "id": 2,
+      "name": "Частичная занятость"
+    },
+    {
+      "id": 3,
+      "name": "Полная занятость"
+    }
+  ],
+  "work_formats": [
+    {
+      "id": 1,
+      "name": "Удалённо"
+    },
+    {
+      "id": 2,
+      "name": "Гибридно"
+    },
+    {
+      "id": 3,
+      "name": "Офис"
+    }
+  ],
+  "vacancies": [
+    {
+      "id": 1,
+      "title": "Младший Python-разработчик",
+      "description": "Стажировка по Python",
+      "status": "Опубликована",
+      "company_id": 1,
+      "direction_id": 1,
+      "employment_type_id": 1,
+      "work_format_id": 1,
+      "experience_years": 0
+    },
+    {
+      "id": 2,
+      "title": "Помощник аналитика",
+      "description": "Анализ данных",
+      "status": "Опубликована",
+      "company_id": 2,
+      "direction_id": 2,
+      "employment_type_id": 2,
+      "work_format_id": 2,
+      "experience_years": null
+    },
+    {
+      "id": 3,
+      "title": "Стажёр-тестировщик",
+      "description": "Тестирование приложений",
+      "status": "Опубликована",
+      "company_id": 3,
+      "direction_id": 1,
+      "employment_type_id": 1,
+      "work_format_id": 1,
+      "experience_years": 0
+    },
+    {
+      "id": 4,
+      "title": "Разработчик",
+      "description": "Разработка ПО",
+      "status": "Опубликована",
+      "company_id": 4,
+      "direction_id": 1,
+      "employment_type_id": 3,
+      "work_format_id": 3,
+      "experience_years": 1
+    },
+    {
+      "id": 5,
+      "title": "Стажёр",
+      "description": "Учебная вакансия",
+      "status": "Снята с публикации",
+      "company_id": 5,
+      "direction_id": 1,
+      "employment_type_id": 1,
+      "work_format_id": 1,
+      "experience_years": 0
+    }
+  ]
+}
+</script>
+<script>
+"use strict";
+const data = JSON.parse(document.getElementById("catalog-data").textContent);
+const fields = {company:["companies","company_id"],direction:["directions","direction_id"],employment:["employment_types","employment_type_id"],format:["work_formats","work_format_id"]};
+const rows = data.vacancies.map(v => ({...v,...Object.fromEntries(Object.entries(fields).map(([k,[table,fk]])=>[k,data[table].find(x=>x.id===v[fk]).name]))}));
+function search(filters={}) {
+  const q=(filters.q||"").trim().toLowerCase();
+  return rows.filter(v=>v.status==="Опубликована" &&
+     (!q||["title","company","description"].some(k=>v[k].toLowerCase().includes(q))) &&
+     ["direction","employment","format"].every(k=>!filters[k]||filters[k]==="Любое"||v[k]===filters[k]) &&
+     (filters.experience!=="Без опыта"||v.experience_years===0));
+}
+function getVacancy(id){return rows.find(v=>v.id===id&&v.status==="Опубликована");}
+const form=document.getElementById("filters"), results=document.getElementById("results"), dialog=document.getElementById("detail");
+const experience=v=>v.experience_years===null?"Не указан":v.experience_years===0?"Без опыта":v.experience_years+" г.";
+function element(tag,text,cls){const node=document.createElement(tag);node.textContent=text;if(cls)node.className=cls;return node;}
+for(const k of ["direction","employment","format"]){
+  const select=form.elements[k];select.add(new Option("Любое"));data[fields[k][0]].forEach(v=>select.add(new Option(v.name)));
+}
+function details(id){
+  const v=getVacancy(id);if(!v)return;
+  document.getElementById("detail-title").textContent=v.title;
+  document.getElementById("detail-company").textContent=v.company;
+  document.getElementById("detail-description").textContent=v.description;
+  const dl=document.getElementById("detail-fields");dl.replaceChildren();
+  [["Направление",v.direction],["Занятость",v.employment],["Формат",v.format],["Опыт",experience(v)]].forEach(([k,val])=>dl.append(element("dt",k),element("dd",val)));
+  dialog.showModal();
+}
+function render(filters={}){
+  const found=search(filters);document.getElementById("count").textContent="Найдено вакансий: "+found.length;results.replaceChildren();
+  if(!found.length){results.append(element("p","По выбранным условиям вакансий нет."));return;}
+  for(const v of found){
+    const card=element("article","","vacancy"),tags=element("div","","tags");
+    card.append(element("h3",v.title),element("p",v.company,"company"),element("p",v.description));
+    for(const text of [v.direction,v.employment,v.format,experience(v)])tags.append(element("span",text,"tag"));
+    card.append(tags);const button=element("button","Подробнее","secondary");button.type="button";button.addEventListener("click",()=>details(v.id));card.append(button);results.append(card);
+  }
+}
+form.addEventListener("submit",e=>{e.preventDefault();render(Object.fromEntries(new FormData(form)));});
+form.addEventListener("reset",()=>render());
+render();
+</script>
+</body></html>
