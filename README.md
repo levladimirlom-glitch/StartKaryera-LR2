@@ -11,3 +11,7 @@
 - [Прототип](prototype/filtering-wireframe.png)
 - [Задача](docs/issues/ISSUE-01.md)
 - [Журнал самопроверки](docs/review/MR-01.md)
+- [Блок-схема фильтра](prototype/experience-flowchart.png)
+- [Демонстрационные записи](data/vacancies.json)
+
+[Issue #1](https://github.com/levladimirlom-glitch/StartKaryera-LR2/issues/1) · [Pull Request #2](https://github.com/levladimirlom-glitch/StartKaryera-LR2/pull/2)
