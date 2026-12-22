@@ -1,0 +1,31 @@
+digraph Activity {
+  graph [rankdir=TB, bgcolor="white", nodesep=.35, ranksep=.38];
+  node [fontname="DejaVu Sans", fontsize=11, shape=box, style=rounded];
+  edge [fontname="DejaVu Sans", fontsize=10, arrowsize=.7];
+  start [shape=circle, label="", style=filled, fillcolor=black, width=.16, fixedsize=true];
+  input [label="Студент задаёт фильтры"];
+  load [label="CLI: открыть каталог"];
+  validate [label="FilterValidator.validate()"];
+  valid [shape=diamond, style="", label="Параметры\nдопустимы?"];
+  reject [label="INVALID_FILTER\nкод 2"];
+  read [label="JsonRepository.all()\nсоединить записи по FK"];
+  match [label="Для каждой записи проверить:\nстатус, q, направление, занятость,\nформат и опыт (логика И)"];
+  any [shape=diamond, style="", label="Есть\nсовпадения?"];
+  result [label="count > 0, items\nкод 0"];
+  empty [label="count = 0, items = []\nкод 0"];
+  err [label="DATA_ERROR\nкод 3"];
+  merge [shape=diamond, style="", label="", width=.2, height=.2, fixedsize=true];
+  end [shape=doublecircle, label="", style=filled, fillcolor=black, width=.22, fixedsize=true];
+  start -> input -> load -> validate -> valid;
+  valid -> read [label="[да]"];
+  valid -> reject [label="[нет]"];
+  read -> match -> any;
+  any -> result [label="[да]"];
+  any -> empty [label="[нет]"];
+  load -> err [label="[ошибка данных]"];
+  read -> err [label="[ошибка данных]"];
+  match -> err [label="[ошибка данных]", style=dashed];
+  {rank=same; result; empty; reject; err;}
+  result -> merge; empty -> merge; reject -> merge; err -> merge;
+  merge -> end;
+}

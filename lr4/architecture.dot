@@ -1,0 +1,28 @@
+digraph Components {
+  graph [rankdir=TB, bgcolor="white", nodesep=.4, ranksep=.48];
+  node [fontname="DejaVu Sans", fontsize=11, shape=component];
+  edge [fontname="DejaVu Sans", fontsize=9, arrowsize=.7];
+  student [shape=box, label="«actor»\nСтудент"];
+  tests [shape=box, style=dashed, label="Контур проверки ЛР4\nrun_tests.py"];
+  subgraph cluster_system {
+    label=""; margin=18;
+    cli [label="CLI\nкоманды, JSON, коды"];
+    service [label="CatalogService\nsearch / list / get"];
+    validator [label="FilterValidator\nпроверка входа"];
+    filter [label="RequirementFilter\nпредикат соответствия"];
+    repo [label="JsonRepository\nчтение, соединение"];
+    cli -> service [label="вызов API"];
+    service -> validator [label="validate"];
+    service -> filter [label="matches"];
+    service -> repo [label="all"];
+    validator -> repo [label="names"];
+    {rank=same; validator; filter;}
+  }
+  file [shape=cylinder, label="catalog.json\nучебные данные"];
+  student -> cli [label="search"];
+  tests -> cli [style=dashed, label="CLI-прогон"];
+  tests -> service [style=dashed,label="API-прогон"];
+  tests -> filter [style=dashed,label="модульные тесты"];
+  repo -> file [label="чтение"];
+  {rank=same; student; tests;}
+}
