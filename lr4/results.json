@@ -292,9 +292,9 @@
       "error": "DATA_ERROR"
     },
     "actual": {
-      "exit": 1,
-      "stderr_last": "AttributeError: 'NoneType' object has no attribute 'casefold'"
+      "exit": 3,
+      "error": "DATA_ERROR"
     },
-    "status": "FAIL"
+    "status": "PASS"
   }
 ]
