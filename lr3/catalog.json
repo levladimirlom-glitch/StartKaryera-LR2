@@ -1,0 +1,119 @@
+{
+  "companies": [
+    {
+      "id": 1,
+      "name": "ТехСтарт"
+    },
+    {
+      "id": 2,
+      "name": "ДатаЛаб"
+    },
+    {
+      "id": 3,
+      "name": "ТестЛаб"
+    },
+    {
+      "id": 4,
+      "name": "КодЛаб"
+    },
+    {
+      "id": 5,
+      "name": "Учебная компания"
+    }
+  ],
+  "directions": [
+    {
+      "id": 1,
+      "name": "Разработка ПО"
+    },
+    {
+      "id": 2,
+      "name": "Аналитика"
+    }
+  ],
+  "employment_types": [
+    {
+      "id": 1,
+      "name": "Стажировка"
+    },
+    {
+      "id": 2,
+      "name": "Частичная занятость"
+    },
+    {
+      "id": 3,
+      "name": "Полная занятость"
+    }
+  ],
+  "work_formats": [
+    {
+      "id": 1,
+      "name": "Удалённо"
+    },
+    {
+      "id": 2,
+      "name": "Гибридно"
+    },
+    {
+      "id": 3,
+      "name": "Офис"
+    }
+  ],
+  "vacancies": [
+    {
+      "id": 1,
+      "title": "Младший Python-разработчик",
+      "description": "Стажировка по Python",
+      "status": "Опубликована",
+      "company_id": 1,
+      "direction_id": 1,
+      "employment_type_id": 1,
+      "work_format_id": 1,
+      "experience_years": 0
+    },
+    {
+      "id": 2,
+      "title": "Помощник аналитика",
+      "description": "Анализ данных",
+      "status": "Опубликована",
+      "company_id": 2,
+      "direction_id": 2,
+      "employment_type_id": 2,
+      "work_format_id": 2,
+      "experience_years": null
+    },
+    {
+      "id": 3,
+      "title": "Стажёр-тестировщик",
+      "description": "Тестирование приложений",
+      "status": "Опубликована",
+      "company_id": 3,
+      "direction_id": 1,
+      "employment_type_id": 1,
+      "work_format_id": 1,
+      "experience_years": 0
+    },
+    {
+      "id": 4,
+      "title": "Разработчик",
+      "description": "Разработка ПО",
+      "status": "Опубликована",
+      "company_id": 4,
+      "direction_id": 1,
+      "employment_type_id": 3,
+      "work_format_id": 3,
+      "experience_years": 1
+    },
+    {
+      "id": 5,
+      "title": "Стажёр",
+      "description": "Учебная вакансия",
+      "status": "Снята с публикации",
+      "company_id": 5,
+      "direction_id": 1,
+      "employment_type_id": 1,
+      "work_format_id": 1,
+      "experience_years": 0
+    }
+  ]
+}
