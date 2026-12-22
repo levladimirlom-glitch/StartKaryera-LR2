@@ -2,7 +2,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
-const html = fs.readFileSync(path.join(__dirname, "../lr3/prototype.html"), "utf8");
+const html = fs.readFileSync(path.join(__dirname, "prototype.html"), "utf8");
 const data = JSON.parse(html.match(/<script id="catalog-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
 const script = html.match(/<script>\s*([\s\S]*?)<\/script>/)[1];
 // Execute the original functions in an isolated context with a copy of the embedded JSON.

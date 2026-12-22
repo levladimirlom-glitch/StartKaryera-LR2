@@ -5,10 +5,10 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
-from lr3.catalog import CatalogError, CatalogService, JsonRepository, RequirementFilter
+from lr4.catalog import CatalogError, CatalogService, JsonRepository, RequirementFilter
 
 BASE = Path(__file__).resolve().parents[1]
-DATA = BASE / "lr3" / "catalog.json"
+DATA = BASE / "lr4" / "catalog.json"
 service = CatalogService(JsonRepository(DATA))
 # expected: IDs and count, code for error, or boolean for unit tests.
 def search(filters):
@@ -27,7 +27,7 @@ def experience(value):
     return RequirementFilter.matches(v, {"experience": "Без опыта"})
 
 def cli(*args):
-    p = subprocess.run([sys.executable, "-m", "lr3.cli", *args],
+    p = subprocess.run([sys.executable, "-m", "lr4.cli", *args],
                        cwd=BASE, capture_output=True, text=True, encoding="utf-8")
     try:
         body = json.loads(p.stdout)

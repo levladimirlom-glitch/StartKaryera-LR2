@@ -2,7 +2,7 @@ digraph WebArchitecture {
  graph [rankdir=TB,bgcolor="white",nodesep=.30,ranksep=.42,pad=.15,dpi=180,fontname="DejaVu Sans"];
  node [shape=box,fontname="DejaVu Sans",fontsize=11];
  edge [fontname="DejaVu Sans",fontsize=10];
- gh [label="GitHub: main\nlr3/prototype.html"];
+ gh [label="GitHub: main\nlr4/prototype.html"];
  pages [label="GitHub Pages\nстатический HTTPS-хостинг"];
  subgraph cluster_browser {
  label="Браузер пользователя";fontname="DejaVu Sans";fontsize=12;

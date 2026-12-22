@@ -28,15 +28,9 @@ class JsonRepository:
     def all(self):
         maps = {key: {x["id"]: x["name"] for x in self._data[table]}
                 for key, (table, _) in LOOKUPS.items()}
-        rows = [dict(v, **{key: maps[key][v[fk]]
+        return [dict(v, **{key: maps[key][v[fk]]
                            for key, (_, fk) in LOOKUPS.items()})
                 for v in self._data["vacancies"]]
-        for v in rows:
-            for field in ("title", "company", "description"):
-                if not isinstance(v.get(field), str):
-                    raise CatalogError("DATA_ERROR",
-                                       f"Вакансия {v.get('id')}: поле {field} должно быть строкой")
-        return rows
 
 
 class FilterValidator:
