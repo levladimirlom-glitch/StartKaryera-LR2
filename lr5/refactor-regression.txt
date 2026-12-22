@@ -1,0 +1,18 @@
+test_and (lr5.test_catalog.CatalogTests.test_and) ... ok
+test_company (lr5.test_catalog.CatalogTests.test_company) ... ok
+test_description (lr5.test_catalog.CatalogTests.test_description) ... ok
+test_empty (lr5.test_catalog.CatalogTests.test_empty) ... ok
+test_exp_zero_and_explicit (lr5.test_catalog.CatalogTests.test_exp_zero_and_explicit) ... ok
+test_get_hidden (lr5.test_catalog.CatalogTests.test_get_hidden) ... ok
+test_get_invalid_id (lr5.test_catalog.CatalogTests.test_get_invalid_id) ... ok
+test_get_visible (lr5.test_catalog.CatalogTests.test_get_visible) ... ok
+test_invalid_filter (lr5.test_catalog.CatalogTests.test_invalid_filter) ... ok
+test_published (lr5.test_catalog.CatalogTests.test_published) ... ok
+test_title_casefold (lr5.test_catalog.CatalogTests.test_title_casefold) ... ok
+test_unknown_any (lr5.test_catalog.CatalogTests.test_unknown_any) ... ok
+test_unknown_no_experience (lr5.test_catalog.CatalogTests.test_unknown_no_experience) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.002s
+
+OK
