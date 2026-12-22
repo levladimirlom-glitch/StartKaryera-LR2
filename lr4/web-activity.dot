@@ -1,0 +1,25 @@
+digraph WebActivity {
+ graph [rankdir=TB,bgcolor="white",nodesep=.25,ranksep=.30,dpi=180];
+ node [fontname="DejaVu Sans",fontsize=11,shape=box,style=rounded];
+ edge [fontname="DejaVu Sans",fontsize=10,arrowsize=.7];
+ start [shape=circle,label="",style=filled,fillcolor=black,width=.16,fixedsize=true];
+ load [label="Открыть HTTPS-ссылку\nзагрузить HTML/JSON"];
+ form [label="Показать каталог\nввести или выбрать фильтры"];
+ action [shape=diamond,style="",label="Действие?"];
+ search [label="search(): статус, текст,\nнаправление, занятость, формат, опыт"];
+ found [shape=diamond,style="",label="Есть\nсовпадения?"];
+ cards [label="render(): число\nи карточки"];
+ empty [label="render(): 0 и сообщение"];
+ details [label="getVacancy():\nпоказать карточку"];
+ reset [label="Сбросить форму;\nrender() без фильтров"];
+ end [shape=doublecircle,label="",style=filled,fillcolor=black,width=.22,fixedsize=true];
+ start->load->form->action;
+ action->search [label="Найти"];
+ search->found;
+ found->cards [label="Да"];
+ found->empty [label="Нет"];
+ action->details [label="Подробнее"];
+ action->reset [label="Сброс"];
+ action->end [label="Закрыть сайт"];
+ cards->form; empty->form; details->form [label="Закрыть"];reset->form;
+}
