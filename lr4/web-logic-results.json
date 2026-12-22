@@ -38,7 +38,7 @@
     "id": "JS-06",
     "value": "title=null; q=python",
     "expected": "Управляемая ошибка данных без необработанного исключения",
-    "actual": "TypeError: Cannot read properties of null (reading 'toLowerCase')",
-    "status": "FAIL"
+    "actual": "DATA_ERROR",
+    "status": "PASS"
   }
 ]
