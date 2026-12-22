@@ -1,0 +1,96 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>СтартКарьера — ЛР № 1</title><style>*{box-sizing:border-box}body{margin:0;background:#f2f5f8;color:#182840;font:16px/1.5 system-ui,sans-serif}header{background:#183458;color:white;padding:22px max(5%,calc((100% - 1040px)/2))}header h1{margin:0;font-size:26px}header p{margin:0;color:#dbe5f6}main{max-width:1060px;margin:auto;padding:24px}.panel,.vacancy{background:white;border:1px solid #dfe5ec;border-radius:10px;padding:20px}h2{font-size:20px;margin:0 0 14px}h3{margin:0}.fields{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.wide{grid-column:1/-1}label{font-weight:600;display:block;font-size:14px}input,select{width:100%;margin-top:5px;border:1px solid #aeb9ca;border-radius:6px;padding:9px;font:inherit;color:inherit;background:white}button{padding:9px 16px;font:inherit;font-weight:600;border:1px solid #183458;border-radius:6px;background:#183458;color:white;cursor:pointer}button.secondary{color:#183458;background:white}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #6b9add;outline-offset:2px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tag{display:inline-block;background:#edf2f7;border-radius:5px;padding:4px 8px;margin:3px 4px 3px 0;font-size:13px}.company{color:#51617b}#count{font-weight:600;margin:22px 0 12px}.hint{margin:12px 0 0;color:#43546b;font-size:14px}dialog{border:none;border-radius:12px;padding:24px;width:min(550px,90vw);color:inherit}dialog::backdrop{background:#13274099}footer{margin-top:24px;font-size:13px;color:#51617b}@media(max-width:720px){.fields{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr}}@media(max-width:420px){.fields{grid-template-columns:1fr}main{padding:14px}}</style></head>
+<body><header><h1>СтартКарьера</h1><p>Первичный макет каталога</p></header><main><form id="filters" class="panel"><h2>Поиск вакансий</h2><div class="fields"><label class="wide">Ключевые слова<input name="q" placeholder="Должность, компания или описание"></label><label>Направление<select name="direction"></select></label><label>Занятость<select name="employment"></select></label><label>Формат<select name="format"></select></label><label>Опыт<select name="experience"><option>Любой уровень</option><option>Без опыта</option></select></label></div><div class="actions"><button type="submit">Найти вакансии</button><button type="reset" class="secondary">Сбросить</button></div></form><p id="count" role="status" aria-live="polite"></p><section id="results" class="cards" aria-label="Результаты поиска"></section><dialog id="detail"><h2 id="detail-title"></h2><p id="detail-company"></p><p id="detail-description"></p><p id="detail-attributes"></p><div class="actions"><button id="detail-fav" type="button" class="secondary">В избранное</button><button id="close" type="button">Назад к списку</button></div></dialog><footer>Учебная демонстрация · ЛР № 1 · Вариант 25</footer></main>
+<script id="catalog-data" type="application/json">[
+  {
+    "id": 1,
+    "title": "Младший Python-разработчик",
+    "company": "ООО «ТехСтарт»",
+    "description": "Помощь в разработке и тестировании Python-приложений.",
+    "direction": "Разработка ПО",
+    "employment": "Стажировка",
+    "format": "Удалённо",
+    "experience": "Без опыта",
+    "status": "Опубликована"
+  },
+  {
+    "id": 2,
+    "title": "Помощник аналитика",
+    "company": "ООО «ДатаЛаб»",
+    "description": "Сбор данных и подготовка отчётов.",
+    "direction": "Аналитика",
+    "employment": "Частичная занятость",
+    "format": "Гибридно",
+    "experience": "Без опыта",
+    "status": "Опубликована"
+  },
+  {
+    "id": 3,
+    "title": "Тестировщик-стажёр",
+    "company": "ООО «Качество»",
+    "description": "Проверка приложений и регистрация дефектов.",
+    "direction": "Разработка ПО",
+    "employment": "Стажировка",
+    "format": "Офис",
+    "experience": "Без опыта",
+    "status": "Опубликована"
+  },
+  {
+    "id": 4,
+    "title": "Разработчик",
+    "company": "Учебная компания",
+    "description": "Поддержка программных модулей.",
+    "direction": "Разработка ПО",
+    "employment": "Полная занятость",
+    "format": "Офис",
+    "experience": "1 год",
+    "status": "Опубликована"
+  },
+  {
+    "id": 5,
+    "title": "Стажёр",
+    "company": "Учебная компания",
+    "description": "Снятая с публикации вакансия.",
+    "direction": "Разработка ПО",
+    "employment": "Стажировка",
+    "format": "Удалённо",
+    "experience": "Без опыта",
+    "status": "Снята с публикации"
+  }
+]</script>
+<script>
+"use strict";
+const rows=JSON.parse(document.getElementById("catalog-data").textContent);
+function search(filters={}) {
+  const q=(filters.q||"").trim().toLowerCase();
+  const result=[];
+  // Последовательность проверок соответствует блок-схеме ЛР1.
+  for(const v of rows){
+    if(v.status!=="Опубликована") continue;
+    if(q&&!([v.title,v.company,v.description].join(" ").toLowerCase().includes(q))) continue;
+    if(filters.direction&&filters.direction!=="Любое"&&v.direction!==filters.direction) continue;
+    if(filters.employment&&filters.employment!=="Любое"&&v.employment!==filters.employment) continue;
+    if(filters.format&&filters.format!=="Любое"&&v.format!==filters.format) continue;
+    if(filters.experience==="Без опыта"&&v.experience!=="Без опыта") continue;
+    result.push(v);
+  }
+  return result;
+}
+
+const form=document.getElementById("filters"),results=document.getElementById("results");
+function el(tag,text,cls){const node=document.createElement(tag);node.textContent=text;if(cls)node.className=cls;return node;}
+for(const k of ["direction","employment","format"]){const select=form.elements[k];select.add(new Option("Любое"));for(const value of new Set(rows.map(v=>v[k])))select.add(new Option(value));}
+const favourites=new Set();
+let current=null;
+let activeFilters={};
+const dialog=document.getElementById("detail");
+function updateFavourite(v,button){button.textContent=favourites.has(v.id)?"В избранном":"В избранное";button.setAttribute("aria-pressed",String(favourites.has(v.id)));}
+function toggle(v){if(favourites.has(v.id))favourites.delete(v.id);else favourites.add(v.id);}
+function details(v){current=v;document.getElementById("detail-title").textContent=v.title;document.getElementById("detail-company").textContent=v.company;document.getElementById("detail-description").textContent=v.description;document.getElementById("detail-attributes").textContent=[v.direction,v.employment,v.format,v.experience].join(" · ");updateFavourite(v,document.getElementById("detail-fav"));dialog.showModal();}
+document.getElementById("close").onclick=()=>dialog.close();
+document.getElementById("detail-fav").onclick=()=>{toggle(current);updateFavourite(current,document.getElementById("detail-fav"));render(activeFilters);};
+
+function render(filters={}){activeFilters=filters;const found=search(filters);document.getElementById("count").textContent="Найдено вакансий: "+found.length;results.replaceChildren();if(!found.length){results.append(el("p","По заданным условиям вакансии не найдены."));return;}for(const v of found){const card=el("article","","vacancy");card.append(el("h3",v.title),el("p",v.company,"company"),el("p",v.description));for(const value of [v.direction,v.employment,v.format,v.experience===null?"Опыт не указан":v.experience===0?"Без опыта":typeof v.experience==="number"?v.experience+" г.":v.experience])card.append(el("span",value,"tag"));const actions=el("div","","actions"),detail=el("button","Подробнее","secondary"),fav=el("button","","secondary");detail.type=fav.type="button";detail.onclick=()=>details(v);updateFavourite(v,fav);fav.onclick=()=>{toggle(v);updateFavourite(v,fav);};actions.append(detail,fav);card.append(actions);results.append(card);}}
+form.addEventListener("submit",e=>{e.preventDefault();render(Object.fromEntries(new FormData(form)));});
+form.addEventListener("reset",()=>render({}));
+render();
+</script></body></html>
