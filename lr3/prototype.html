@@ -149,7 +149,19 @@
 const data = JSON.parse(document.getElementById("catalog-data").textContent);
 const fields = {company:["companies","company_id"],direction:["directions","direction_id"],employment:["employment_types","employment_type_id"],format:["work_formats","work_format_id"]};
 const rows = data.vacancies.map(v => ({...v,...Object.fromEntries(Object.entries(fields).map(([k,[table,fk]])=>[k,data[table].find(x=>x.id===v[fk]).name]))}));
+function validateRows() {
+  for (const v of rows) {
+    for (const field of ["title","company","description"]) {
+      if (typeof v[field] !== "string") {
+        const error = new Error("Вакансия "+v.id+": поле "+field+" должно быть строкой");
+        error.code = "DATA_ERROR";
+        throw error;
+      }
+    }
+  }
+}
 function search(filters={}) {
+  validateRows();
   const q=(filters.q||"").trim().toLowerCase();
   return rows.filter(v=>v.status==="Опубликована" &&
      (!q||["title","company","description"].some(k=>v[k].toLowerCase().includes(q))) &&
@@ -173,7 +185,16 @@ function details(id){
   dialog.showModal();
 }
 function render(filters={}){
-  const found=search(filters);document.getElementById("count").textContent="Найдено вакансий: "+found.length;results.replaceChildren();
+  results.replaceChildren();
+  let found;
+  try { found=search(filters); }
+  catch (error) {
+    if (error.code !== "DATA_ERROR") throw error;
+    document.getElementById("count").textContent="Ошибка данных";
+    results.append(element("p","Не удалось загрузить вакансии: "+error.message));
+    return;
+  }
+  document.getElementById("count").textContent="Найдено вакансий: "+found.length;
   if(!found.length){results.append(element("p","По выбранным условиям вакансий нет."));return;}
   for(const v of found){
     const card=element("article","","vacancy"),tags=element("div","","tags");
