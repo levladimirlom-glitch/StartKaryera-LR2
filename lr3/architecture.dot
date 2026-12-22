@@ -1,0 +1,22 @@
+digraph UML {
+ graph [rankdir=TB, bgcolor="white", nodesep=0.36, ranksep=0.55, pad=0.15,
+        fontname="DejaVu Sans"];
+ node [shape=component, style=filled, fillcolor="#F2F5FA", fontname="DejaVu Sans",
+       fontsize=12, color="#263643", margin="0.14,0.10"];
+ edge [fontname="DejaVu Sans", fontsize=9, color="#273744", arrowsize=0.7];
+ student [shape=box, style=rounded, label="Студент\nПользователь каталога"];
+ cli [label="«component»\nКонсольный UI (CLI)\nВвод и вывод JSON"];
+ service [label="«component»\nCatalogService\nКоординация операций"];
+ validator [label="«component»\nFilterValidator\nВалидация параметров"];
+ filter [label="«component»\nRequirementFilter\nФильтрация по требованиям"];
+ repo [label="«component»\nJsonRepository\nЧтение и соединение данных"];
+ db [shape=cylinder, label="catalog.json\n5 наборов сущностей"];
+ student -> cli [label="команды"];
+ cli -> service [label="list / search / get", style=dashed];
+ service -> validator [label="validate", style=dashed];
+ service -> filter [label="matches", style=dashed];
+ service -> repo [label="all", style=dashed];
+ validator -> repo [label="names", style=dashed];
+ repo -> db [label="чтение UTF-8"];
+ {rank=same; validator; filter;}
+}
