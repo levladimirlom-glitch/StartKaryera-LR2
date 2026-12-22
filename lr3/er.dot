@@ -1,0 +1,16 @@
+digraph ER {
+ graph [rankdir=TB, bgcolor="white", pad=0.15, nodesep=0.25, ranksep=0.72,
+        fontname="DejaVu Sans", splines=polyline];
+ node [shape=plain, fontname="DejaVu Sans", fontsize=11];
+ edge [fontname="DejaVu Sans", fontsize=10, color="#344451", arrowhead=none];
+ company [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#DCE5F0"><B>COMPANY</B></TD></TR><TR><TD ALIGN="LEFT">PK id: int<BR ALIGN="LEFT"/>name: str</TD></TR></TABLE>>];
+ direction [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#DCE5F0"><B>DIRECTION</B></TD></TR><TR><TD ALIGN="LEFT">PK id: int<BR ALIGN="LEFT"/>name: str</TD></TR></TABLE>>];
+ employment [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#DCE5F0"><B>EMPLOYMENT_TYPE</B></TD></TR><TR><TD ALIGN="LEFT">PK id: int<BR ALIGN="LEFT"/>name: str</TD></TR></TABLE>>];
+ format [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#DCE5F0"><B>WORK_FORMAT</B></TD></TR><TR><TD ALIGN="LEFT">PK id: int<BR ALIGN="LEFT"/>name: str</TD></TR></TABLE>>];
+ vacancy [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5"><TR><TD BGCOLOR="#DCE5F0"><B>VACANCY</B></TD></TR><TR><TD ALIGN="LEFT">PK id: int<BR ALIGN="LEFT"/>FK company_id: int<BR ALIGN="LEFT"/>FK direction_id: int<BR ALIGN="LEFT"/>FK employment_type_id: int<BR ALIGN="LEFT"/>FK work_format_id: int<BR ALIGN="LEFT"/>title: str<BR ALIGN="LEFT"/>description: str<BR ALIGN="LEFT"/>experience_years: int | null<BR ALIGN="LEFT"/>status: str</TD></TR></TABLE>>];
+ {rank=same; company; direction; employment; format}
+ company -> vacancy [taillabel="1",headlabel="0..*",label="работодатель"];
+ direction -> vacancy [taillabel="1",headlabel="0..*"];
+ employment -> vacancy [taillabel="1",headlabel="0..*"];
+ format -> vacancy [taillabel="1",headlabel="0..*"];
+}
