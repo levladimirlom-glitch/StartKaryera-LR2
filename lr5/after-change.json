@@ -1,0 +1,20 @@
+{
+  "count": 1,
+  "items": [
+    {
+      "id": 1,
+      "title": "Младший Python-разработчик",
+      "description": "Стажировка по Python",
+      "status": "Опубликована",
+      "company_id": 1,
+      "direction_id": 1,
+      "employment_type_id": 1,
+      "work_format_id": 1,
+      "experience_years": 0,
+      "company": "ТехСтарт",
+      "direction": "Разработка ПО",
+      "employment": "Стажировка",
+      "format": "Удалённо"
+    }
+  ]
+}

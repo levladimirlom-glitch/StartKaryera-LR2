@@ -32,5 +32,10 @@ try {
   actual = controlled ? e.code : e.name + ": " + e.message;
 }
 tests.push({id:"JS-06", value:"title=null; q=python", expected:"Управляемая ошибка данных без необработанного исключения", actual, status:controlled?"PASS":"FAIL"});
+const searchCases = [[{"q": "Python ТехСтарт"}, [1]], [{"q": "ТехСтарт PYTHON"}, [1]], [{"q": "  Python\t  ТехСтарт  "}, [1]], [{"q": "Python отсутствует"}, []], [{"q": "Python ТехСтарт", "direction": "Аналитика"}, []], [{"q": "Python ТехСтарт", "experience": "Без опыта"}, [1]], [{"q": "Учебная компания"}, []], [{"q": "анализ ДатаЛаб", "experience": "Без опыта"}, []]];
+searchCases.forEach(([filters,expected],i)=>{
+  const actual = JSON.parse(JSON.stringify(run(()=>{}, "search("+JSON.stringify(filters)+").map(v=>v.id)")));
+  tests.push({id:"JS-"+String(i+7).padStart(2,"0"),filters,expected,actual,status:JSON.stringify(actual)===JSON.stringify(expected)?"PASS":"FAIL"});
+});
 console.log(JSON.stringify(tests,null,2));
 process.exitCode = tests.some(x=>x.status==="FAIL")?1:0;

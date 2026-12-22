@@ -13,7 +13,7 @@
 <form class="panel" id="filters">
 <h2>Поиск вакансий</h2>
 <div class="fields">
-<label class="wide">Ключевые слова<input name="q" placeholder="Должность, компания или описание"></label>
+<label class="wide">Ключевые слова (поиск по всем словам)<input name="q" placeholder="Например: Python ТехСтарт"></label>
 <label>Направление<select name="direction"></select></label>
 <label>Занятость<select name="employment"></select></label>
 <label>Формат работы<select name="format"></select></label>
@@ -22,7 +22,7 @@
 </form>
 <p id="count" role="status" aria-live="polite"></p><section id="results" class="cards" aria-label="Результаты поиска"></section>
 <dialog id="detail"><h2 id="detail-title"></h2><p id="detail-company" class="company"></p><dl id="detail-fields"></dl><p id="detail-description"></p><form method="dialog"><button>Закрыть</button></form></dialog>
-<footer>Учебный прототип · Лабораторная работа № 5 · Вариант 25</footer>
+<footer>Учебный прототип · Лабораторная работа № 5 · v0.3.0 · Вариант 25</footer>
 </main>
 <script id="catalog-data" type="application/json">{
   "companies": [
@@ -161,8 +161,8 @@ function validateRows() {
   }
 }
 function matchesText(v, query) {
-  const q=(query||"").trim().toLowerCase();
-  return !q||["title","company","description"].some(k=>v[k].toLowerCase().includes(q));
+  const words=(query||"").trim().toLowerCase().split(/\s+/).filter(Boolean);
+  return words.every(word=>["title","company","description"].some(k=>v[k].toLowerCase().includes(word)));
 }
 function matchesAttributes(v, filters) {
   return ["direction","employment","format"].every(k=>!filters[k]||filters[k]==="Любое"||v[k]===filters[k]);

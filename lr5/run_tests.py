@@ -69,6 +69,14 @@ CASES = [
  ("TC-18","Граничный","ФТ-10","CLI search --q НЕТ_СОВПАДЕНИЙ",{"exit":0,**ids()},lambda:cli("search","--q","НЕТ_СОВПАДЕНИЙ")),
  ("TC-19","Негативный","Контракт API","CLI search --experience Любой стаж",{"exit":2,"error":"INVALID_FILTER"},lambda:cli("search","--experience","Любой стаж")),
  ("TC-20","Негативный","Контракт DATA_ERROR","CLI search --q python; title=null",{"exit":3,"error":"DATA_ERROR"},damaged),
+ ("TC-21", "Позитивный", "ФТ-02,07", "{'q': 'Python ТехСтарт'}", ids(1), lambda:search({'q': 'Python ТехСтарт'})),
+ ("TC-22", "Позитивный", "ФТ-02,07", "{'q': 'ТехСтарт PYTHON'}", ids(1), lambda:search({'q': 'ТехСтарт PYTHON'})),
+ ("TC-23", "Граничный", "ФТ-02,07", "{'q': '  Python\\t  ТехСтарт  '}", ids(1), lambda:search({'q': '  Python\t  ТехСтарт  '})),
+ ("TC-24", "Негативный", "ФТ-02,07", "{'q': 'Python отсутствует'}", ids(), lambda:search({'q': 'Python отсутствует'})),
+ ("TC-25", "Негативный", "ФТ-02,07", "{'q': 'Python ТехСтарт', 'direction': 'Аналитика'}", ids(), lambda:search({'q': 'Python ТехСтарт', 'direction': 'Аналитика'})),
+ ("TC-26", "Позитивный", "ФТ-02,07", "{'q': 'Python ТехСтарт', 'experience': 'Без опыта'}", ids(1), lambda:search({'q': 'Python ТехСтарт', 'experience': 'Без опыта'})),
+ ("TC-27", "Негативный", "ФТ-02,07", "{'q': 'Учебная компания'}", ids(), lambda:search({'q': 'Учебная компания'})),
+ ("TC-28", "Граничный", "ФТ-02,07", "{'q': 'анализ ДатаЛаб', 'experience': 'Без опыта'}", ids(), lambda:search({'q': 'анализ ДатаЛаб', 'experience': 'Без опыта'})),
 ]
 
 def main():

@@ -1,0 +1,436 @@
+[
+  {
+    "id": "TC-01",
+    "type": "Позитивный",
+    "requirement": "ФТ-01",
+    "data": "search({})",
+    "expected": {
+      "count": 4,
+      "ids": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "actual": {
+      "count": 4,
+      "ids": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "TC-02",
+    "type": "Позитивный",
+    "requirement": "ФТ-02",
+    "data": "q=PYTHON",
+    "expected": {
+      "count": 1,
+      "ids": [
+        1
+      ]
+    },
+    "actual": {
+      "count": 1,
+      "ids": [
+        1
+      ]
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "TC-03",
+    "type": "Позитивный",
+    "requirement": "ФТ-02",
+    "data": "q=даталаб",
+    "expected": {
+      "count": 1,
+      "ids": [
+        2
+      ]
+    },
+    "actual": {
+      "count": 1,
+      "ids": [
+        2
+      ]
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "TC-04",
+    "type": "Позитивный",
+    "requirement": "ФТ-03",
+    "data": "direction=Аналитика",
+    "expected": {
+      "count": 1,
+      "ids": [
+        2
+      ]
+    },
+    "actual": {
+      "count": 1,
+      "ids": [
+        2
+      ]
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "TC-05",
+    "type": "Позитивный",
+    "requirement": "ФТ-04,05,07",
+    "data": "employment=Стажировка; format=Удалённо",
+    "expected": {
+      "count": 2,
+      "ids": [
+        1,
+        3
+      ]
+    },
+    "actual": {
+      "count": 2,
+      "ids": [
+        1,
+        3
+      ]
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "TC-06",
+    "type": "Позитивный",
+    "requirement": "ФТ-06,07",
+    "data": "experience=Без опыта; direction=Разработка ПО",
+    "expected": {
+      "count": 2,
+      "ids": [
+        1,
+        3
+      ]
+    },
+    "actual": {
+      "count": 2,
+      "ids": [
+        1,
+        3
+      ]
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "TC-07",
+    "type": "Граничный",
+    "requirement": "ФТ-02",
+    "data": "q=строка из пробелов",
+    "expected": {
+      "count": 4,
+      "ids": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "actual": {
+      "count": 4,
+      "ids": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "TC-08",
+    "type": "Граничный",
+    "requirement": "ФТ-06",
+    "data": "experience_years=0 (int)",
+    "expected": true,
+    "actual": true,
+    "status": "PASS"
+  },
+  {
+    "id": "TC-09",
+    "type": "Граничный",
+    "requirement": "ФТ-06",
+    "data": "experience_years=1",
+    "expected": false,
+    "actual": false,
+    "status": "PASS"
+  },
+  {
+    "id": "TC-10",
+    "type": "Граничный",
+    "requirement": "ФТ-06",
+    "data": "experience_years=null",
+    "expected": false,
+    "actual": false,
+    "status": "PASS"
+  },
+  {
+    "id": "TC-11",
+    "type": "Граничный",
+    "requirement": "ФТ-06",
+    "data": "experience_years='0' (str)",
+    "expected": false,
+    "actual": false,
+    "status": "PASS"
+  },
+  {
+    "id": "TC-12",
+    "type": "Граничный",
+    "requirement": "ФТ-06",
+    "data": "experience_years=False (bool)",
+    "expected": false,
+    "actual": false,
+    "status": "PASS"
+  },
+  {
+    "id": "TC-13",
+    "type": "Граничный",
+    "requirement": "ФТ-07,10",
+    "data": "direction=Аналитика; experience=Без опыта",
+    "expected": {
+      "count": 0,
+      "ids": []
+    },
+    "actual": {
+      "count": 0,
+      "ids": []
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "TC-14",
+    "type": "Негативный",
+    "requirement": "Контракт API",
+    "data": "experience=Любой стаж",
+    "expected": "INVALID_FILTER",
+    "actual": "INVALID_FILTER",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-15",
+    "type": "Негативный",
+    "requirement": "Контракт API",
+    "data": "salary=100",
+    "expected": "INVALID_FILTER",
+    "actual": "INVALID_FILTER",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-16",
+    "type": "Негативный",
+    "requirement": "Контракт API",
+    "data": "q=42 (int)",
+    "expected": "INVALID_FILTER",
+    "actual": "INVALID_FILTER",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-17",
+    "type": "Негативный",
+    "requirement": "ФТ-01,08",
+    "data": "CLI get 5",
+    "expected": {
+      "exit": 2,
+      "error": "NOT_FOUND"
+    },
+    "actual": {
+      "exit": 2,
+      "error": "NOT_FOUND"
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "TC-18",
+    "type": "Граничный",
+    "requirement": "ФТ-10",
+    "data": "CLI search --q НЕТ_СОВПАДЕНИЙ",
+    "expected": {
+      "exit": 0,
+      "count": 0,
+      "ids": []
+    },
+    "actual": {
+      "exit": 0,
+      "count": 0,
+      "ids": []
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "TC-19",
+    "type": "Негативный",
+    "requirement": "Контракт API",
+    "data": "CLI search --experience Любой стаж",
+    "expected": {
+      "exit": 2,
+      "error": "INVALID_FILTER"
+    },
+    "actual": {
+      "exit": 2,
+      "error": "INVALID_FILTER"
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "TC-20",
+    "type": "Негативный",
+    "requirement": "Контракт DATA_ERROR",
+    "data": "CLI search --q python; title=null",
+    "expected": {
+      "exit": 3,
+      "error": "DATA_ERROR"
+    },
+    "actual": {
+      "exit": 3,
+      "error": "DATA_ERROR"
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "TC-21",
+    "type": "Позитивный",
+    "requirement": "ФТ-02,07",
+    "data": "{'q': 'Python ТехСтарт'}",
+    "expected": {
+      "count": 1,
+      "ids": [
+        1
+      ]
+    },
+    "actual": {
+      "count": 1,
+      "ids": [
+        1
+      ]
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "TC-22",
+    "type": "Позитивный",
+    "requirement": "ФТ-02,07",
+    "data": "{'q': 'ТехСтарт PYTHON'}",
+    "expected": {
+      "count": 1,
+      "ids": [
+        1
+      ]
+    },
+    "actual": {
+      "count": 1,
+      "ids": [
+        1
+      ]
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "TC-23",
+    "type": "Граничный",
+    "requirement": "ФТ-02,07",
+    "data": "{'q': '  Python\\t  ТехСтарт  '}",
+    "expected": {
+      "count": 1,
+      "ids": [
+        1
+      ]
+    },
+    "actual": {
+      "count": 1,
+      "ids": [
+        1
+      ]
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "TC-24",
+    "type": "Негативный",
+    "requirement": "ФТ-02,07",
+    "data": "{'q': 'Python отсутствует'}",
+    "expected": {
+      "count": 0,
+      "ids": []
+    },
+    "actual": {
+      "count": 0,
+      "ids": []
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "TC-25",
+    "type": "Негативный",
+    "requirement": "ФТ-02,07",
+    "data": "{'q': 'Python ТехСтарт', 'direction': 'Аналитика'}",
+    "expected": {
+      "count": 0,
+      "ids": []
+    },
+    "actual": {
+      "count": 0,
+      "ids": []
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "TC-26",
+    "type": "Позитивный",
+    "requirement": "ФТ-02,07",
+    "data": "{'q': 'Python ТехСтарт', 'experience': 'Без опыта'}",
+    "expected": {
+      "count": 1,
+      "ids": [
+        1
+      ]
+    },
+    "actual": {
+      "count": 1,
+      "ids": [
+        1
+      ]
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "TC-27",
+    "type": "Негативный",
+    "requirement": "ФТ-02,07",
+    "data": "{'q': 'Учебная компания'}",
+    "expected": {
+      "count": 0,
+      "ids": []
+    },
+    "actual": {
+      "count": 0,
+      "ids": []
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "TC-28",
+    "type": "Граничный",
+    "requirement": "ФТ-02,07",
+    "data": "{'q': 'анализ ДатаЛаб', 'experience': 'Без опыта'}",
+    "expected": {
+      "count": 0,
+      "ids": []
+    },
+    "actual": {
+      "count": 0,
+      "ids": []
+    },
+    "status": "PASS"
+  }
+]

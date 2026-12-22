@@ -65,9 +65,10 @@ class RequirementFilter:
     """Чистая функция проверки вакансии по всем активным условиям."""
     @staticmethod
     def matches_text(v, query):
-        q = query.strip().casefold()
-        return not q or any(q in v[x].casefold()
-                            for x in ("title", "company", "description"))
+        words = query.casefold().split()
+        return all(any(word in v[x].casefold()
+                       for x in ("title", "company", "description"))
+                   for word in words)
 
     @staticmethod
     def matches_attributes(v, f):
